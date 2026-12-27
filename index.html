@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Waynes Wu, Business Systems Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Websites and systems for restaurants and small businesses: online ordering, finance tools and automation.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Waynes Wu, Business Systems Developer">
+<meta property="og:description" content="Websites and systems for restaurants and small businesses.">
+<meta property="og:image" content="https://waynes-wu.github.io/preview.png">
+<meta property="og:url" content="https://waynes-wu.github.io">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff9d80'/%3E%3Cpath d='M0 8a8 8 0 0 1 8-8h9c9 11-9 20 2 32H8a8 8 0 0 1-8-8z' fill='%23263a80'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* The page is the ribbon: every section is one of its colors, laid over the one before. */
+:root{--ink:#1b2a5e;--out:cubic-bezier(.23,1,.32,1);--fold:cubic-bezier(.32,.72,0,1);--edge:clamp(46px,8vw,104px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:500 17px/1.55 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.in{max-width:960px;margin:0 auto;padding:0 28px}
+
+.hero{background:#fff;padding:clamp(52px,9vh,132px) 0 calc(var(--edge) + 34px)}
+h1{font-size:clamp(44px,8vw,68px);line-height:1.02;font-weight:500;letter-spacing:-.03em}
+.title{margin-top:10px;color:#2f5fd6;font-size:clamp(18px,2.4vw,21px)}
+.hero p.about{margin-top:28px;max-width:31ch;font-size:clamp(19px,2.6vw,23px);line-height:1.45}
+.hero .ask{margin-top:28px}
+
+.layer{position:relative;background:var(--c);color:var(--t,var(--ink));padding:6px 0 calc(var(--edge) + 8px)}
+.edge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:var(--edge);overflow:visible;filter:drop-shadow(0 -5px 7px rgba(18,32,80,.17));clip-path:inset(-40px 0 0 0);pointer-events:none}
+.edge path{fill:var(--c)}
+.edge .rim{fill:none;stroke:var(--r);stroke-width:5;vector-effect:non-scaling-stroke}
+.pale{--c:#d9e5fc;--r:#f1f6ff}.sky{--c:#a3c6fc;--r:#cfe2ff}.cobalt{--c:#3a6be0;--r:#82a6f4;--t:#fff}.navy{--c:#263a80;--r:#6f84c9;--t:#fff}.coral{--c:#ff9d80;--r:#ffc6b4}.end{--c:#fff;--r:#fff}
+.hero,.layer{box-shadow:0 96px 0 var(--c,#fff)}
+
+/* Closed, the layers sit close together like the ribbon. Tap one to open it. */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-height:64px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.name{display:flex;align-items:center;gap:12px;transition:transform 160ms var(--out)}
+.name{transform-origin:0 50%}.bar:active .name{transform:scale(.98)}
+.bar svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round}
+.up{transform-origin:11px 11px;transition:transform 260ms var(--fold)}
+[aria-expanded=true] .up{transform:scaleY(0)}
+.panel{display:grid;grid-template-rows:1fr}
+.more{overflow:hidden;min-height:0;margin:0 -8px;padding:0 8px;display:grid;gap:20px;align-content:start}
+.more::after{content:"";height:14px}
+.js .panel{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms var(--fold),visibility 0s 220ms}
+.js .open .panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 300ms var(--fold),visibility 0s}
+
+/* Everything else simply fades in, quickly. */
+.js .r{opacity:0;transform:translateY(6px);transition:opacity 120ms ease,transform 0s 220ms}
+.js .open .r,.js .seen .r{opacity:1;transform:none;transition:opacity 280ms var(--out) calc(60ms + var(--n,0)*35ms),transform 280ms var(--out) calc(60ms + var(--n,0)*35ms)}
+/* The one signature move: the letters of the name start wide apart and gather. */
+.w{display:inline-block;white-space:nowrap}
+.w>span{display:inline-block;animation:gather 950ms var(--out) 60ms backwards}
+.w>span:first-child{margin-right:-.035em}
+.soft{animation:soft 480ms var(--out) calc(120ms + var(--n)*40ms) backwards}
+main>.layer{animation:lay 650ms var(--out) calc(80ms + var(--k)*35ms) backwards}
+@keyframes gather{from{opacity:0;transform:translateX(calc(var(--i)*.28em))}}
+@keyframes soft{from{opacity:0;transform:translateY(8px)}}
+@keyframes lay{from{transform:translateY(48px)}}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(29px,4.4vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.022em}
+h2 img{width:44px;height:auto}
+.layer p{margin-top:2px;max-width:34ch;font-size:18px;line-height:1.5}
+.layer ul{list-style:none;padding:0}
+.layer li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.layer li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.ask{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;padding:10px 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 160ms var(--out)}
+.cobalt .ask,.navy .ask{background:#fff;color:var(--ink)}
+.ask:active{transform:scale(.97)}
+
+
+/* The sheet that asks how people want to reach you. */
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:88vh;margin:0;border:0;padding:30px 28px max(28px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#fff;color:var(--ink);box-shadow:0 -10px 40px rgba(18,32,80,.22);overflow:auto;transform:translateY(100%);transition:transform 260ms cubic-bezier(.32,.72,0,1),overlay 260ms allow-discrete,display 260ms allow-discrete}
+dialog[open]{transform:none}
+@starting-style{dialog[open]{transform:translateY(100%)}}
+dialog::backdrop{background:rgba(20,30,74,0);transition:background-color 260ms ease,overlay 260ms allow-discrete,display 260ms allow-discrete}
+dialog[open]::backdrop{background:rgba(20,30,74,.45)}
+@starting-style{dialog[open]::backdrop{background:rgba(20,30,74,0)}}
+dialog h2{font-size:26px;padding-right:48px}
+dialog p{margin:10px 0 20px;max-width:36ch}
+dialog .to{list-style:none;padding:0}
+dialog .to li{border-top:1px solid #dbe3f4}
+.to button{display:block;width:100%;min-height:62px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.close{position:absolute;top:20px;right:18px;width:46px;height:46px;border:0;border-radius:50%;background:#eef3fd;color:inherit;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--out)}
+.close:active{transform:scale(.95)}
+.close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.900;stroke-linecap:round}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}.close:focus-visible{border-radius:50%}
+@media(min-width:600px){dialog{inset:0;margin:auto;width:440px;height:fit-content;border-radius:26px;box-shadow:0 24px 70px rgba(18,32,80,.3);transform:scale(.97);opacity:0;transition:transform 200ms var(--out),opacity 200ms ease,overlay 200ms allow-discrete,display 200ms allow-discrete}dialog[open]{opacity:1}@starting-style{dialog[open]{transform:scale(.97);opacity:0}}}
+
+/* Coral stays a slim ribbon, then the page ends the way it began: white, navy and blue. */
+.band{padding:0 0 calc(var(--edge) + 6px)}
+.end{padding:14px 0 64px}
+.end p{margin-top:12px;max-width:38ch}
+.end .to a{font-weight:500}
+.end .to svg{stroke:#2f5fd6}
+.end .in{display:grid;gap:24px;align-items:start}
+.layer .to li{padding:0}
+.to a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--out)}
+.to a:active{transform:scale(.98)}
+.to svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round;transition:transform 160ms var(--out)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}.ask:focus-visible{border-radius:99px;outline-color:var(--t,var(--ink))}
+@media(hover:hover) and (pointer:fine){.to a:hover svg{transform:translate(2px,-2px)}}
+@media(min-width:760px){.bar{min-height:84px}.more,.end .in{grid-template-columns:1fr 1fr;column-gap:64px}.more::after{height:26px}.end{padding:30px 0 96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main>.layer,.w>span{animation:none}.soft{animation:plain 300ms ease backwards}.js .r,.js .open .r,.js .seen .r{transform:none;transition:opacity 200ms ease}.js .panel,.js .open .panel,.up,.name{transition:none}.bar:active .name{transform:none}@keyframes plain{from{opacity:0}}.ask,.to a,.to svg,.close,dialog,dialog::backdrop{transition:none}.ask:active,.to a:active,.to a:hover svg{transform:none}}
+
+/* Small working examples. The movement explains what each system does. */
+.demo{margin-top:18px;padding:12px;border-radius:16px;background:#fff;color:var(--ink);font-size:14px;line-height:1.3;box-shadow:0 8px 22px rgba(18,32,80,.13)}
+.layer .cap{margin-top:10px;font-size:14px;max-width:none}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.col{min-height:146px;padding:9px 7px;border-radius:11px;background:#eef3fd}
+.col>b{display:block;padding:0 2px 3px;font-size:13px;font-weight:600}
+.tk{display:block;width:100%;min-height:50px;margin-top:6px;padding:7px 8px;border:0;border-radius:9px;background:#fff;color:inherit;font:inherit;font-size:13px;line-height:1.25;text-align:left;box-shadow:0 1px 4px rgba(18,32,80,.16);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease}
+.tk:active{background:#f6f9ff}.tk b{display:block;font-weight:600}
+.col:last-child .tk{background:#ffd9cc}
+.two{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;gap:6px;min-height:36px;font-variant-numeric:tabular-nums}
+.two+.two{margin-top:5px}.two>*{padding:7px 10px;border-radius:9px;background:#eef3fd}
+.two.top{min-height:0;margin-bottom:3px;font-size:13px;font-weight:600}.two.top>*{padding:0 10px;background:none}
+.two>i{width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;background:#2f5fd6;color:#fff;font-style:normal;font-weight:600}
+.two i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.two.off>span{background:#ffd9cc}.two.off>i{background:#ff9d80;color:var(--ink)}
+.sum{margin-top:9px;padding:0 10px;font-weight:600}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;font-size:13px}
+.files span{padding:9px 4px;border-radius:9px;background:#eef3fd}
+.rep{margin-top:10px;padding:11px 12px;border-radius:11px;background:#eef3fd}
+.rep b{font-weight:600}.rep div{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.rep div i{height:9px;border-radius:9px;background:#2f5fd6}
+.rep div:nth-of-type(2) i{width:58%;background:#7fb0fb}.rep div:nth-of-type(3) i{width:74%;background:#ff9d80}
+.note{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--ink);color:#fff;font-weight:600}
+.note::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff9d80;flex:none}
+.open .demo{animation:up 300ms var(--out) 80ms backwards}
+.open .two i{animation:pop 260ms var(--out) calc(380ms + var(--n)*170ms) backwards}
+.open .two.off>span{animation:flag 260ms ease calc(380ms + var(--n)*170ms) backwards}
+.open .sum{animation:up 280ms var(--out) 1150ms backwards}
+.open .rep div{animation:up 280ms var(--out) calc(320ms + var(--n)*130ms) backwards}
+.open .rep div i{animation:fill 520ms var(--out) calc(400ms + var(--n)*130ms) backwards}
+.open .files span{animation:send 420ms ease calc(240ms + var(--n)*130ms) backwards}
+.open .note{animation:up 300ms var(--out) 1050ms backwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes flag{from{background:#eef3fd}}
+@keyframes fill{from{clip-path:inset(0 100% 0 0)}}
+@keyframes send{40%{background:#c9dbff}}
+@media(prefers-reduced-motion:reduce){.open .demo,.open .two i,.open .two.off>span,.open .sum,.open .rep div,.open .rep div i,.open .files span,.open .note{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero"><div class="in">
+    <h1 aria-label="Waynes Wu"><span class="w" aria-hidden="true"><span style="--i:0">W</span><span style="--i:1">a</span><span style="--i:2">y</span><span style="--i:3">n</span><span style="--i:4">e</span><span style="--i:5">s</span></span> <span class="w" aria-hidden="true"><span style="--i:6">W</span><span style="--i:7">u</span></span></h1>
+    <p class="title soft" style="--n:2">Business Systems Developer</p>
+    <p class="about soft" style="--n:3">I build websites and systems for restaurants and small businesses, from online ordering to finance and automation.</p>
+    <div class="soft" style="--n:4"><a class="ask" href="mailto:wuwaynes@gmail.com?subject=Hello&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">Contact me</a></div>
+  </div></header>
+
+  <section style="--k:0" class="layer pale" id="restaurants">
+    <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58C170 8 330 0 560 30S980 104 1200 26V140H0Z"/><path class="rim" d="M0 58C170 8 330 0 560 30S980 104 1200 26"/></svg>
+    <div class="in">
+      <h2><button class="bar" type="button" aria-expanded="true" aria-controls="restaurants-more"><span class="name">Restaurant systems</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16"/><path class="up" d="M11 3v16"/></svg></button></h2>
+      <div class="panel" id="restaurants-more"><div class="more">
+        <div><p class="r">For restaurants, cafés and cake shops that still take orders by chat, call or form.</p><div class="demo"><div class="board" role="group" aria-label="Example order board"><div class="col"><b>New</b><button type="button" class="tk"><b>#12</b><span>2 Iced lattes</span></button><button type="button" class="tk"><b>#13</b><span>1 Pasta</span></button></div><div class="col"><b>Cooking</b><button type="button" class="tk"><b>#11</b><span>3 Rice bowls</span></button></div><div class="col"><b>Ready</b></div></div></div><p class="cap">Example with made-up orders. Tap one to move it.</p></div>
+        <div><ul><li class="r" style="--n:1">Online menu and ordering</li><li class="r" style="--n:2">Several branches in one system</li><li class="r" style="--n:3">Delivery area for each branch</li><li class="r" style="--n:4">Order board and alerts for staff</li></ul><div class="r" style="--n:5"><a class="ask" href="mailto:wuwaynes@gmail.com?subject=Restaurant%20system&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">Ask about a restaurant system</a></div></div>
+      </div></div>
+    </div>
+  </section>
+  <section style="--k:1" class="layer sky" id="finance">
+    <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 96 420 92 640 50S1010 -6 1200 44V140H0Z"/><path class="rim" d="M0 30C240 96 420 92 640 50S1010 -6 1200 44"/></svg>
+    <div class="in">
+      <h2><button class="bar" type="button" aria-expanded="true" aria-controls="finance-more"><span class="name">Finance tools</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16"/><path class="up" d="M11 3v16"/></svg></button></h2>
+      <div class="panel" id="finance-more"><div class="more">
+        <div><p class="r">For owners and teams who track money in spreadsheets and check it by hand.</p><div class="demo" role="img" aria-label="Example: four payments from the bank are compared with your records. Three match and one is 270 pesos off."><div class="two top"><span>Bank</span><i style="visibility:hidden"></i><span>Your records</span></div><div class="two" style="--n:0"><span>₱1,480</span><i><svg viewBox="0 0 16 16"><path d="M3.5 8.500 6.700 11.500 12.500 5"/></svg></i><span>₱1,480</span></div><div class="two" style="--n:1"><span>₱2,150</span><i><svg viewBox="0 0 16 16"><path d="M3.5 8.500 6.700 11.500 12.500 5"/></svg></i><span>₱2,150</span></div><div class="two off" style="--n:2"><span>₱960</span><i>!</i><span>₱690</span></div><div class="two" style="--n:3"><span>₱3,300</span><i><svg viewBox="0 0 16 16"><path d="M3.5 8.500 6.700 11.500 12.500 5"/></svg></i><span>₱3,300</span></div><div class="sum">3 match, 1 is ₱270 off</div></div><p class="cap">Example with made-up payments.</p></div>
+        <div><ul><li class="r" style="--n:1">Matching payments and reports</li><li class="r" style="--n:2">Sales, stock and profit sharing</li><li class="r" style="--n:3">Receipts and tax records</li></ul><div class="r" style="--n:4"><a class="ask" href="mailto:wuwaynes@gmail.com?subject=Finance%20tool&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">Ask about a finance tool</a></div></div>
+      </div></div>
+    </div>
+  </section>
+  <section style="--k:2" class="layer cobalt" id="automation">
+    <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C200 84 360 20 610 14S1020 70 1200 60V140H0Z"/><path class="rim" d="M0 70C200 84 360 20 610 14S1020 70 1200 60"/></svg>
+    <div class="in">
+      <h2><button class="bar" type="button" aria-expanded="true" aria-controls="automation-more"><span class="name">Automation</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16"/><path class="up" d="M11 3v16"/></svg></button></h2>
+      <div class="panel" id="automation-more"><div class="more">
+        <div><p class="r">For work that someone repeats by hand every day or every week.</p><div class="demo" role="img" aria-label="Example: sales, stock and expense files become one daily report, then a message says the report was sent."><div class="files"><span style="--n:0">Sales</span><span style="--n:1">Stock</span><span style="--n:2">Expenses</span></div><div class="rep"><b>Daily report</b><div style="--n:0">Sales<i></i></div><div style="--n:1">Stock<i></i></div><div style="--n:2">Expenses<i></i></div></div><div class="note">Report sent, 6:00 PM</div></div><p class="cap">Example of three files becoming one report.</p></div>
+        <div><ul><li class="r" style="--n:1">Reports made from your files</li><li class="r" style="--n:2">Alerts when something needs attention</li><li class="r" style="--n:3">Data moved between spreadsheets and apps</li></ul><div class="r" style="--n:4"><a class="ask" href="mailto:wuwaynes@gmail.com?subject=Automation&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">Ask about automation</a></div></div>
+      </div></div>
+    </div>
+  </section>
+  <section style="--k:3" class="layer navy" id="flyrise">
+    <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58C170 8 330 0 560 30S980 104 1200 26V140H0Z"/><path class="rim" d="M0 58C170 8 330 0 560 30S980 104 1200 26"/></svg>
+    <div class="in">
+      <h2><button class="bar" type="button" aria-expanded="true" aria-controls="flyrise-more"><span class="name"><img src="flyrise_mark_white.png" alt="">FLYRISE</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16"/><path class="up" d="M11 3v16"/></svg></button></h2>
+      <div class="panel" id="flyrise-more"><div class="more">
+        <div><p class="r">The badminton shuttlecock brand I co‑own. Contact me for orders and inquiries.</p></div>
+        <div><ul><li class="r" style="--n:1">Orders for clubs, coaches and courts</li><li class="r" style="--n:2">Shops that want to carry it</li></ul><div class="r" style="--n:3"><a class="ask" data-hint="It helps to say who it is for and how many tubes you need." href="mailto:wuwaynes@gmail.com?subject=FLYRISE%20shuttlecocks&amp;body=Hi%20Waynes%2C%0A%0AMy%20club%2C%20court%20or%20shop%3A%0AHow%20many%20tubes%20I%20need%3A%0A">Ask about FLYRISE</a></div></div>
+      </div></div>
+    </div>
+  </section>
+  <div style="--k:4" class="layer coral band" aria-hidden="true"><svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 96 420 92 640 50S1010 -6 1200 44V140H0Z"/><path class="rim" d="M0 30C240 96 420 92 640 50S1010 -6 1200 44"/></svg></div>
+  <section style="--k:5" class="layer end" id="contact">
+    <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C200 84 360 20 610 14S1020 70 1200 60V140H0Z"/><path class="rim" d="M0 70C200 84 360 20 610 14S1020 70 1200 60"/></svg>
+    <div class="in">
+      <div><h2 class="r">Contact</h2>
+        <p class="r" style="--n:1">Tell me what your business does and what you need. We talk about how you do it now, then you get a plan and a price before any work starts.</p></div>
+      <ul class="to r" style="--n:2">
+        <li><a href="https://m.me/wu.waynes">Messenger<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6.500 5H13v6.500"/></svg></a></li>
+        <li><a href="mailto:wuwaynes@gmail.com?subject=Hello&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">wuwaynes@gmail.com<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6.500 5H13v6.500"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/wayneswu/">LinkedIn<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6.500 5H13v6.500"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <h2 id="sheet-title">Contact me</h2>
+  <p id="sheet-hint">It helps to say what your business does and what you need.</p>
+  <ul class="to">
+    <li><a href="https://m.me/wu.waynes">Messenger<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6.500 5H13v6.500"/></svg></a></li>
+    <li><a id="sheet-mail" href="mailto:wuwaynes@gmail.com?subject=Hello&amp;body=Hi%20Waynes%2C%0A%0AMy%20business%3A%0AWhat%20I%20need%20help%20with%3A%0A">Email<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6.500 5H13v6.500"/></svg></a></li>
+    <li><button type="button" id="copy"><span role="status" id="copy-text">Copy email address</span></button></li>
+  </ul>
+  <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+</dialog>
+
+<script>
+{
+  // Sections start closed. A link such as #flyrise opens that one.
+  // The address is cleaned right after, so a refresh starts with everything closed.
+  const again = performance.getEntriesByType('navigation')[0]?.type === 'reload', linked = again ? '' : location.hash.slice(1);
+  if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  for (const bar of document.querySelectorAll('.bar')) {
+    const layer = bar.closest('.layer');
+    const set = open => { layer.classList.toggle('open', open); bar.setAttribute('aria-expanded', open); };
+    set(linked === layer.id);
+    bar.addEventListener('click', () => set(!layer.classList.contains('open')));
+  }
+  const last = document.getElementById('contact');
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { last.classList.add('seen'); o.disconnect(); }
+  }, { threshold: .15 }).observe(last);
+  else last.classList.add('seen');
+}
+{
+  // Buttons open the sheet. If scripts are off, they still open an email.
+  const sheet = document.getElementById('sheet'), title = document.getElementById('sheet-title');
+  const mail = document.getElementById('sheet-mail'), copy = document.getElementById('copy'), text = document.getElementById('copy-text');
+  const hint = document.getElementById('sheet-hint'), usual = hint.textContent, label = text.textContent;
+  if (sheet.showModal) for (const link of document.querySelectorAll('.ask')) link.addEventListener('click', e => {
+    e.preventDefault();
+    title.textContent = link.textContent;
+    hint.textContent = link.dataset.hint || usual;
+    mail.href = link.href;
+    text.textContent = label;
+    sheet.showModal();
+  });
+  sheet.querySelector('.close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', e => {
+    const b = sheet.getBoundingClientRect();
+    if (e.target === sheet && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) sheet.close();
+  });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('wuwaynes@gmail.com'); text.textContent = 'Copied'; }
+    catch { text.textContent = 'wuwaynes@gmail.com'; }   // cannot copy here, so show it
+  });
+}
+</script>
+<script>
+{
+  // The order board: tap an order and it moves to the next step.
+  const board = document.querySelector('.board'), cols = [...board.querySelectorAll('.col')], steps = ['New', 'Cooking', 'Ready'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), more = [['14', '1 Carbonara'], ['15', '2 Cake slices'], ['16', '3 Iced teas'], ['17', '1 Rice bowl']];
+  let next = 0, touched = false;
+  const say = t => { const at = cols.indexOf(t.parentNode); t.setAttribute('aria-label', 'Order ' + t.querySelector('b').textContent.slice(1) + ', ' + t.querySelector('span').textContent + '. ' + steps[at] + '. ' + (at < 2 ? 'Move to ' + steps[at + 1] : 'Finish order')); };
+  const slide = (t, from) => {
+    const to = t.getBoundingClientRect();
+    if (!calm.matches) t.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.77,0,.175,1)' });
+  };
+  const move = t => {
+    const at = cols.indexOf(t.parentNode), all = [...board.querySelectorAll('.tk')], was = new Map(all.map(x => [x, x.getBoundingClientRect()])), focus = document.activeElement === t;
+    if (at < 2) cols[at + 1].append(t);
+    else {   // finished: the same card comes back as a new order
+      const [no, what] = more[next++ % more.length];
+      t.querySelector('b').textContent = '#' + no; t.querySelector('span').textContent = what;
+      cols[0].append(t); was.delete(t);
+      if (!calm.matches) t.animate([{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+    was.forEach((from, x) => slide(x, from)); say(t); if (focus) t.focus({ preventScroll: true });
+  };
+  board.querySelectorAll('.tk').forEach(t => { say(t); t.addEventListener('click', () => { touched = true; move(t); }); });
+  board.closest('.layer').querySelector('.bar').addEventListener('click', () => setTimeout(() => {
+    if (!touched && cols[0].querySelector('.tk') && board.closest('.open')) move(cols[0].querySelector('.tk'));
+  }, 900));
+}
+</script>
+</body>
+</html>
